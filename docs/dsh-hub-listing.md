@@ -3,8 +3,8 @@
 Use this file when opening the DSH Hub submission issue/PR.
 
 - **Plugin name**: DeepSeek 网页版
-- **GitHub**: `https://github.com/OWNER/dsh-deepseek-web-chat`
-- **Install command**: `npx @deepseek-ai/dsh plugin --profile desktop add github:OWNER/dsh-deepseek-web-chat`
+- **GitHub**: `https://github.com/DXY-z007/dsh-deepseek-web-chat`
+- **Install command**: `npx @deepseek-ai/dsh plugin --profile desktop add github:DXY-z007/dsh-deepseek-web-chat`
 - **Category**: Web UI
 - **License**: MIT
 - **One-liner**: 在 DSH 桌面端内嵌 chat.deepseek.com：原生历史/删除栏、自动登录，不消耗 Harness token。

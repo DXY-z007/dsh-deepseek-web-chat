@@ -5,13 +5,13 @@
   "type": "module",
   "license": "MIT",
   "author": "dsh-deepseek-web-chat contributors",
-  "homepage": "https://github.com/OWNER/dsh-deepseek-web-chat#readme",
+  "homepage": "https://github.com/DXY-z007/dsh-deepseek-web-chat#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OWNER/dsh-deepseek-web-chat.git"
+    "url": "git+https://github.com/DXY-z007/dsh-deepseek-web-chat.git"
   },
   "bugs": {
-    "url": "https://github.com/OWNER/dsh-deepseek-web-chat/issues"
+    "url": "https://github.com/DXY-z007/dsh-deepseek-web-chat/issues"
   },
   "keywords": [
     "dsh-plugin",

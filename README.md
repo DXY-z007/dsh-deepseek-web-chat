@@ -27,10 +27,8 @@
 
 ### 从 GitHub 安装（推荐）
 
-把 `OWNER` 换成仓库所属的 GitHub 用户名/组织：
-
 ```bash
-npx @deepseek-ai/dsh plugin --profile desktop add github:OWNER/dsh-deepseek-web-chat
+npx @deepseek-ai/dsh plugin --profile desktop add github:DXY-z007/dsh-deepseek-web-chat
 ```
 
 ### 从本地目录安装（开发）
