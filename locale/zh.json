@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek 网页版",
+    "description": "在左侧栏打开 DeepSeek 网页版聊天，使用网页版账号对话，不消耗 Harness 的模型额度。登录状态仅保存在本次应用运行期间。"
+  }
+}
