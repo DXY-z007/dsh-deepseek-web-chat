@@ -855,7 +855,6 @@ window.__ModuleLoader__.load({
           setActiveId(match ? decodeURIComponent(match[1]) : null)
           window.setTimeout(() => {
             setNavigating(false)
-            void refreshRef.current()
           }, 700)
         },
       })
@@ -864,8 +863,7 @@ window.__ModuleLoader__.load({
       React.useEffect(() => {
         if (guest.phase !== 'ready') return
         void syncWebAuth(guest.viewRef.current)
-        void refreshSessions()
-      }, [guest.phase, refreshSessions])
+      }, [guest.phase])
 
       const openSession = async session => {
         if (!session || !session.id) return
@@ -959,26 +957,6 @@ window.__ModuleLoader__.load({
       return h(
         'div',
         { className: 'dswc-root' },
-        h(ConversationRail, {
-          sessions,
-          state: sessionsState,
-          hint: historyHint,
-          activeId,
-          selectMode,
-          selectedIds,
-          deleting,
-          onNew: newChat,
-          onOpen: openSession,
-          onRefresh: () => {
-            void refreshSessions()
-          },
-          onEnterSelect: enterSelectMode,
-          onExitSelect: exitSelectMode,
-          onToggleSelect: toggleSelect,
-          onSelectAll: toggleSelectAll,
-          onDelete: requestDelete,
-          onDeleteSelected: requestDeleteSelected,
-        }),
         h(
           'div',
           { className: 'dswc-main' },
