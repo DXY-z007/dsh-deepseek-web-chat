@@ -12,7 +12,7 @@ Use this file when opening the DSH Hub submission issue/PR.
 
 ## Short description
 
-在 DeepSeek Harness 桌面端左侧栏一键打开 chat.deepseek.com。对话走 DeepSeek 网页账号，不经过 Harness 模型接口，因此不消耗 Harness token；插件补上原生历史对话栏、单条/批量删除、自动登录和 DSH 白色鲸鱼标识。
+在 DeepSeek Harness 桌面端左侧栏一键打开 chat.deepseek.com。对话走 DeepSeek 网页账号，不经过 Harness 模型接口，因此不消耗 Harness token；插件补上原生历史对话栏、单条/批量删除和自动登录，网页内部保持 DeepSeek 原始外观。
 
 ## Longer description
 
@@ -21,7 +21,7 @@ DeepSeek 网页版把官方网页聊天收进 DSH 的独立主面板：
 - 左侧栏注册 **DeepSeek 网页版** 入口，主面板嵌入 chat.deepseek.com。
 - 原生历史对话栏支持新建、刷新、切换；单条删除和 **管理 → 多选 → 批量删除**，删除前有 DSH 风格确认框。
 - 登录态保存到本机 DSH profile，重启 DSH 自动恢复，不需要每次扫码。
-- 网页自身左侧栏隐藏；鲸鱼替换为 DSH 白色鲸鱼；输入框下方使用 DSH 风格的底栏。
+- 网页保持官方原貌：蓝色鲸鱼、网页自带侧栏、输入框和底栏都不被改写；插件只新增左侧的历史对话栏。
 - 新建/历史切换优先走网页自身的 SPA 路由，通常几百毫秒；只有找不到目标元素时才整页加载。
 - 只注册前端界面，不添加 Host 服务、工具或模型请求；不读取对话正文，登录信息不上传。
 

@@ -93,11 +93,6 @@ window.__ModuleLoader__.load({
         .trim()
     }
 
-    const WHALE_SVG =
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="145.467 11.5215 23.16 17.0435" width="100%" height="100%" fill="#ffffff"><path d="' +
-      WHALE_PATH +
-      '"/></svg>'
-
     /**
      * Reads the signed-in web account's conversation list through the web page
      * itself. executeJavaScript does not reliably await returned promises, so
@@ -231,168 +226,6 @@ window.__ModuleLoader__.load({
      * top of the page. Put the Harness whale over exactly that box, keeping the
      * original element in place so the layout does not move.
      */
-    const BRAND_JS = `(() => {
-      const WHALE = ${JSON.stringify(WHALE_SVG)}
-      const PATH = ${JSON.stringify(WHALE_PATH)}
-      const MARK = '#dswc-brand-logo'
-      for (const svg of document.querySelectorAll('svg')) {
-        const viewBox = svg.getAttribute('viewBox')
-        if (viewBox !== '0 0 27 24' && viewBox !== '0 0 35 26') continue
-        if (svg.dataset.dswcWhale === '1') continue
-        while (svg.firstChild) svg.removeChild(svg.firstChild)
-        svg.setAttribute('viewBox', '145.467 11.5215 23.16 17.0435')
-        svg.setAttribute('fill', '#ffffff')
-        const whale = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-        whale.setAttribute('d', PATH)
-        whale.setAttribute('fill', '#ffffff')
-        svg.appendChild(whale)
-        svg.dataset.dswcWhale = '1'
-      }
-      for (const path of document.querySelectorAll('path')) {
-        if (path.closest(MARK)) continue
-        const shape = path.getAttribute('d') || ''
-        if (shape.indexOf('168.384 12.9517') === -1 && shape.indexOf('156.642 25.9951') === -1) continue
-        const svg = path.closest('svg')
-        if (!svg || svg.dataset.dswcWhale === '1') continue
-        svg.setAttribute('viewBox', '145.467 11.5215 23.16 17.0435')
-        svg.setAttribute('fill', '#ffffff')
-        svg.setAttribute('preserveAspectRatio', 'xMidYMid meet')
-        for (const other of svg.querySelectorAll('path')) {
-          if (other !== path) other.style.display = 'none'
-        }
-        path.setAttribute('d', PATH)
-        path.setAttribute('fill', '#ffffff')
-        svg.dataset.dswcWhale = '1'
-      }
-      for (const svg of document.querySelectorAll('svg')) {
-        if (svg.closest(MARK) || svg.dataset.dswcWhale === '1') continue
-        if (svg.closest('button, a, [role="button"], [role="menuitem"]')) continue
-        const rect = svg.getBoundingClientRect()
-        if (rect.width < 14 || rect.width > 90 || rect.height < 10 || rect.height > 90) continue
-        const paths = svg.querySelectorAll('path')
-        if (!paths.length || paths.length > 3) continue
-        const blue = value => /#4d6bfe|rgb\\(77,\\s*107,\\s*254\\)/i.test(String(value || ''))
-        let isBlue = blue(svg.getAttribute('fill'))
-        for (const candidate of paths) {
-          if (blue(candidate.getAttribute('fill')) || blue(candidate.getAttribute('stroke'))) isBlue = true
-        }
-        if (!isBlue) continue
-        const path = paths[0]
-        svg.setAttribute('viewBox', '145.467 11.5215 23.16 17.0435')
-        svg.setAttribute('fill', '#ffffff')
-        svg.setAttribute('preserveAspectRatio', 'xMidYMid meet')
-        for (const other of paths) {
-          if (other !== path) other.style.display = 'none'
-        }
-        path.setAttribute('d', PATH)
-        path.setAttribute('fill', '#ffffff')
-        svg.dataset.dswcWhale = '1'
-      }
-      for (const img of document.querySelectorAll('img')) {
-        if (img.dataset.dswcWhale === '1') continue
-        const alt = String(img.alt || '').toLowerCase()
-        const src = String(img.currentSrc || img.src || '').toLowerCase()
-        if (!/deepseek|whale|logo/.test(alt + ' ' + src)) continue
-        const rect = img.getBoundingClientRect()
-        if (rect.width < 14 || rect.width > 140 || rect.height < 10) continue
-        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(WHALE)
-        img.dataset.dswcWhale = '1'
-      }
-      const oldHolder = document.querySelector(MARK)
-      const oldOriginal = document.querySelector('[data-dswc-original-logo="1"]')
-      if (oldHolder && oldOriginal && oldOriginal.isConnected) {
-        const current = oldOriginal.getBoundingClientRect()
-        if (current.width >= 60 && current.height >= 20) {
-          oldHolder.style.left = current.left + 'px'
-          oldHolder.style.top = current.top + 'px'
-          oldHolder.style.width = current.width + 'px'
-          oldHolder.style.height = current.height + 'px'
-          return 'kept'
-        }
-      }
-      if (oldHolder) oldHolder.remove()
-      const vw = window.innerWidth
-      const vh = window.innerHeight
-      let best = null
-      let bestArea = 0
-      for (const el of document.querySelectorAll('img, svg')) {
-        if (el.closest(MARK)) continue
-        if (el.dataset && el.dataset.dswcOriginalLogo === '1') continue
-        const rect = el.getBoundingClientRect()
-        if (rect.width < 60 || rect.height < 20) continue
-        if (rect.top < 0 || rect.top > vh * 0.55) continue
-        if (Math.abs(rect.left + rect.width / 2 - vw / 2) > Math.min(180, vw * 0.25)) continue
-        const area = rect.width * rect.height
-        if (area > bestArea) {
-          best = el
-          bestArea = area
-        }
-      }
-      if (!best) return 'none'
-      const rect = best.getBoundingClientRect()
-      const holder = document.createElement('div')
-      holder.id = 'dswc-brand-logo'
-      holder.style.cssText =
-        'position:fixed;left:' + rect.left + 'px;top:' + rect.top + 'px;width:' +
-        rect.width + 'px;height:' + rect.height + 'px;z-index:2147483647;' +
-        'pointer-events:none;display:flex;align-items:center;justify-content:center;'
-      holder.innerHTML = WHALE
-      best.style.visibility = 'hidden'
-      best.dataset.dswcOriginalLogo = '1'
-      document.body.appendChild(holder)
-      return 'replaced'
-    })()`
-
-    const HIDE_SIDEBAR_JS = `(() => {
-      const hide = () => {
-        const previous = window.__dswcHiddenSidebar
-        if (previous && previous.isConnected && previous.style.getPropertyValue('display') === 'none') {
-          return 'hidden'
-        }
-        const vh = window.innerHeight
-        let best = null
-        let bestArea = 0
-        for (const el of document.querySelectorAll('aside, nav, div, section')) {
-          if (el.id === 'dswc-brand-logo' || el.closest('#dswc-brand-logo')) continue
-          const rect = el.getBoundingClientRect()
-          if (rect.width < 180 || rect.width > 430) continue
-          if (rect.height < vh * 0.55) continue
-          if (rect.left > 60) continue
-          const text = el.innerText || ''
-          if (!/新建对话|New chat|Chat history|历史对话/.test(text) &&
-              !el.querySelector('a[href*="/a/chat/s/"]')) continue
-          const area = rect.width * rect.height
-          if (area > bestArea) {
-            best = el
-            bestArea = area
-          }
-        }
-        if (!best) return 'none'
-        best.style.setProperty('display', 'none', 'important')
-        window.__dswcHiddenSidebar = best
-        return 'hidden'
-      }
-      window.__dswcHideSidebarNow = hide
-      hide()
-      if (!window.__dswcSidebarObserver) {
-        let scheduled = false
-        const schedule = () => {
-          if (scheduled) return
-          scheduled = true
-          requestAnimationFrame(() => {
-            scheduled = false
-            hide()
-          })
-        }
-        window.__dswcSidebarObserver = new MutationObserver(schedule)
-        window.__dswcSidebarObserver.observe(document.documentElement, {
-          childList: true,
-          subtree: true,
-        })
-      }
-      return 'installed'
-    })()`
-
     const openSessionInPageScript = id => `(() => {
       const id = ${JSON.stringify(id)}
       const links = Array.from(document.querySelectorAll('a[href*="/a/chat/s/"]'))
@@ -434,55 +267,6 @@ window.__ModuleLoader__.load({
       target.removeAttribute('target')
       target.click()
       return 'clicked'
-    })()`
-
-    const COMPOSER_STYLE_JS = `(() => {
-      if (!document.getElementById('dswc-composer-style')) {
-        const style = document.createElement('style')
-        style.id = 'dswc-composer-style'
-        style.textContent = [
-          '[data-dswc-foot-box] { padding: 8px 0 10px !important; margin: 0 !important; border-top: 1px solid rgba(255,255,255,0.055) !important; background: transparent !important; text-align: center !important; }',
-          '[data-dswc-foot] { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif !important; font-size: 11px !important; line-height: 1.5 !important; font-weight: 400 !important; color: rgba(255,255,255,0.34) !important; letter-spacing: 0.04em !important; text-align: center !important; }',
-          '[data-dswc-foot] * { color: inherit !important; font-size: inherit !important; font-family: inherit !important; }',
-          '[data-dswc-conversation] { width: 776px !important; max-width: calc(100% - 16px) !important; margin-left: auto !important; margin-right: auto !important; height: 123px !important; min-height: 123px !important; max-height: 123px !important; box-sizing: border-box !important; }',
-          '[data-dswc-conversation] textarea { height: 60px !important; min-height: 60px !important; max-height: 60px !important; }',
-
-        ].join('\\n')
-        document.head.appendChild(style)
-      }
-      const candidates = Array.from(document.querySelectorAll('div, span, p')).filter(element => {
-        const text = String(element.textContent || '').trim()
-        return text.length > 0 && text.length < 40 && /内容由\\s*AI\\s*生成/.test(text)
-      })
-      const foot = candidates.sort((a, b) => a.textContent.length - b.textContent.length)[0]
-      if (foot) {
-        foot.setAttribute('data-dswc-foot', '1')
-        const box = foot.parentElement
-        if (box) box.setAttribute('data-dswc-foot-box', '1')
-      }
-      const conversation = window.location.pathname.indexOf('/a/chat/s/') !== -1
-      for (const marked of document.querySelectorAll('[data-dswc-conversation]')) {
-        marked.removeAttribute('data-dswc-conversation')
-      }
-      if (conversation) {
-        const input = document.querySelector('textarea, [contenteditable="true"]')
-        if (input) {
-          let card = input
-          for (let index = 0; index < 6 && card.parentElement; index += 1) {
-            card = card.parentElement
-            const cardStyle = getComputedStyle(card)
-            if (
-              parseFloat(cardStyle.borderRadius) >= 12 &&
-              cardStyle.overflow === 'hidden' &&
-              card.getBoundingClientRect().width >= 500
-            ) {
-              card.setAttribute('data-dswc-conversation', '1')
-              break
-            }
-          }
-        }
-      }
-      return foot ? 'styled' : 'none'
     })()`
 
     const AUTH_STORAGE_KEY = 'dswc.deepseek.session.v1'
@@ -584,20 +368,10 @@ window.__ModuleLoader__.load({
       }
     }
 
-    async function applyBranding(view) {
+    async function syncWebAuth(view) {
       if (!view || typeof view.executeJavaScript !== 'function') return
       for (const delay of [0, 700, 1600]) {
         if (delay) await new Promise(resolve => setTimeout(resolve, delay))
-        try {
-          await view.executeJavaScript(BRAND_JS, true)
-        } catch {
-          return
-        }
-        try {
-          await view.executeJavaScript(COMPOSER_STYLE_JS, true)
-        } catch {
-          /* the composer may not be mounted yet */
-        }
         try {
           await syncAuth(view)
         } catch {
@@ -690,27 +464,12 @@ window.__ModuleLoader__.load({
                 loaded = true
                 setPhase('ready')
               }
-              try {
-                void view.executeJavaScript(HIDE_SIDEBAR_JS, true).catch(() => {})
-              } catch {
-                /* the guest may be changing documents */
-              }
-              void applyBranding(view)
+              void syncWebAuth(view)
               if (onNavigateRef.current) onNavigateRef.current(current)
             }
 
             on('dom-ready', () => {
               if (cancelled) return
-              try {
-                if (
-                  String(view.getURL() || '').indexOf('http') === 0 &&
-                  typeof view.executeJavaScript === 'function'
-                ) {
-                  void view.executeJavaScript(HIDE_SIDEBAR_JS, true).catch(() => {})
-                }
-              } catch {
-                /* the guest may be changing documents */
-              }
               if (started) return
               started = true
               const currentUserAgent = navigator.userAgent
@@ -1028,17 +787,6 @@ window.__ModuleLoader__.load({
       const refreshRef = React.useRef(() => {})
       const navigationTimerRef = React.useRef(null)
 
-      const hideSidebar = React.useCallback(() => {
-        const current = guestRef.current
-        const view = current && current.viewRef.current
-        if (!view || typeof view.executeJavaScript !== 'function') return
-        try {
-          void view.executeJavaScript(HIDE_SIDEBAR_JS, true).catch(() => {})
-        } catch {
-          /* the guest may be changing documents */
-        }
-      }, [])
-
       const beginNavigation = React.useCallback(() => {
         setNavigating(true)
         if (navigationTimerRef.current) window.clearTimeout(navigationTimerRef.current)
@@ -1069,7 +817,6 @@ window.__ModuleLoader__.load({
         const current = guestRef.current
         const view = current && current.viewRef.current
         if (!view || typeof view.executeJavaScript !== 'function') return
-        hideSidebar()
         setSessionsState('loading')
         setHistoryHint('')
         try {
@@ -1091,28 +838,19 @@ window.__ModuleLoader__.load({
           }
           setSessions(Array.isArray(parsed.sessions) ? parsed.sessions : [])
           setSessionsState('ready')
-          await view.executeJavaScript(HIDE_SIDEBAR_JS, true)
-          window.setTimeout(() => {
-            try {
-              void view.executeJavaScript(HIDE_SIDEBAR_JS)
-            } catch {
-              /* the guest may already be gone */
-            }
-          }, 1200)
         } catch (reason) {
           setSessions([])
           setSessionsState('error')
           setHistoryHint(translate('historyError'))
           console.warn('[deepseek-web-chat] history unavailable:', reason)
         }
-      }, [hideSidebar])
+      }, [])
 
       refreshRef.current = refreshSessions
 
       const guest = useGuest(CHAT_URL, {
         onOpen: setPopupUrl,
         onNavigate: url => {
-          hideSidebar()
           const match = /\/a\/chat\/s\/([^/?#]+)/.exec(url)
           setActiveId(match ? decodeURIComponent(match[1]) : null)
           window.setTimeout(() => {
@@ -1125,7 +863,7 @@ window.__ModuleLoader__.load({
 
       React.useEffect(() => {
         if (guest.phase !== 'ready') return
-        void applyBranding(guest.viewRef.current)
+        void syncWebAuth(guest.viewRef.current)
         void refreshSessions()
       }, [guest.phase, refreshSessions])
 

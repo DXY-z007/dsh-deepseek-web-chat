@@ -2,7 +2,7 @@
 
 在 **DeepSeek Harness 桌面端** 左侧栏一键打开 [chat.deepseek.com](https://chat.deepseek.com/)。对话走 DeepSeek 网页账号，不经过 Harness 的模型接口，**不消耗 Harness 的 token / 模型额度**。
 
-插件把网页端收进 DSH 原生面板，并补上 DSH 风格的**历史对话栏、单条/批量删除、自动登录、白色鲸鱼标识**；网页切换用站点自身的 SPA 路由，通常几百毫秒完成。
+插件把网页端收进 DSH 原生面板，并补上 DSH 风格的**历史对话栏、单条/批量删除、自动登录**；网页内部保持 DeepSeek 原始外观，切换用站点自身的 SPA 路由，通常几百毫秒完成。
 
 ![DeepSeek 网页版概览](docs/screenshots/01-overview.png)
 
@@ -12,14 +12,14 @@
 - **原生历史对话栏**：读取当前网页账号的会话列表；**新建对话**、**刷新**、点击历史直接切换。
 - **删除对话**：悬停某条历史右侧 `×` 单条删除；点 **管理** 进入多选，支持 **全选 / 已选 N / 批量删除**，删除前弹出 DSH 风格确认框。
 - **自动登录**：把网页端 `localStorage.userToken`、`__appKit_*` 登录键和可读 Cookie 保存到 DSH 前端持久存储，重启 DSH 后自动恢复，不必每次扫码。
-- **DSH 视觉**：网页左上角和空状态鲸鱼替换为 DSH 白色鲸鱼；输入框下方使用 DSH 风格的提示分割线；隐藏网页自身左侧栏，避免和插件栏重复。
+- **保持网页原貌**：不改写 DeepSeek 网页的外观；蓝色鲸鱼、网页自带侧栏、输入框和底栏都保持官方原始样式。插件只额外提供左侧的原生历史栏。
 - **不消耗 Harness token**：插件只注册前端界面，不添加 Host 服务、工具或模型请求；对话由 DeepSeek 网页端完成。
 - **更快的切换**：优先点击网页自己的“新建对话”按钮或会话链接，走 SPA 路由；找不到目标元素时才回退整页加载。
 - **隐私边界**：登录信息只保存在本机 DSH profile 中，不上传；插件不读取对话正文。
 
 ![原生历史栏](docs/screenshots/02-rail.png)
 
-![输入框与 DSH 风格底栏](docs/screenshots/03-composer.png)
+![原始输入框](docs/screenshots/03-composer.png)
 
 ![DSH 左侧栏入口](docs/screenshots/05-sidebar-entry.png)
 
@@ -78,8 +78,7 @@ npx @deepseek-ai/dsh plugin --profile desktop add file:C:\path\to\dsh-deepseek-w
 - 页面通过桌面端预加载脚本暴露的 `window.dshDesktop.browser` 创建受控 `<webview>`，与内置右侧栏浏览器使用同一套租约（lease）和分区（partition）机制。
 - 历史对话通过 `GET /api/v0/chat_session/fetch_page?count=40` 获取，使用 `localStorage.userToken` 作为 Bearer；删除通过 `POST /api/v0/chat_session/delete`。
 - 新建/历史切换优先点击网页自身的控件，走 SPA 路由；失败才回退 `loadURL`。
-- 网页端把鲸鱼渲染为内联 SVG（`viewBox="0 0 27 24"` 和 `viewBox="0 0 35 26"`），插件用 DSH 白色鲸鱼路径替换。
-- 会话页输入框固定为与新建页一致的 776×123、水平居中；新建页保持原样。
+- 插件不再向网页注入品牌、侧栏或输入框样式；只做 UA 清理、登录态同步、历史读取和删除。
 
 ## License
 
