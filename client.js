@@ -1054,7 +1054,7 @@ window.__ModuleLoader__.load({
           width: dimension,
           height: dimension,
           viewBox: '145.467 11.5215 23.16 17.0435',
-          fill: 'currentColor',
+          fill: '#4D6BFE',
           'aria-hidden': true,
         },
         h('path', { d: WHALE_PATH }),
